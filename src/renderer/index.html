@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF AI Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="app_header">
+            <h1>PDF AI Viewer</h1>
+            <div class="header_controls">
+                <button id="load_pdf_btn" class="btn_primary">Load PDF</button>
+                <button id="toggle_history_btn" class="btn_secondary">History</button>
+            </div>
+        </header>
+        
+        <main class="main_content">
+            <!-- PDF Tabs -->
+            <div id="pdf_tabs" class="pdf_tabs" style="display: none;">
+                <div class="tabs_container" id="tabs_container">
+                    <!-- Tabs will be dynamically added here -->
+                </div>
+                <button id="load_another_pdf_btn" class="btn_tab_new">+ Add PDF</button>
+            </div>
+            
+            <div id="pdf_controls" class="pdf_controls" style="display: none;">
+                <button id="prev_page_btn" class="control_btn">← Previous</button>
+                <span id="page_info">Page 1 of 1</span>
+                <button id="next_page_btn" class="control_btn">Next →</button>
+                <button id="zoom_out_btn" class="control_btn">Zoom -</button>
+                <span id="zoom_info">150%</span>
+                <button id="zoom_in_btn" class="control_btn">Zoom +</button>
+                <button id="switch_view_btn" class="control_btn">Text View</button>
+                <button id="markdown_view_btn" class="control_btn">Markdown View</button>
+                <button id="convert_to_markdown_btn" class="control_btn">Convert to MD</button>
+            </div>
+            
+            <div id="pdf_container" class="pdf_container">
+                <div id="loading_state" class="loading_state" style="display: none;">
+                    Loading PDF...
+                </div>
+                
+                <div id="no_pdf_state" class="no_pdf_state">
+                    <p>No PDF loaded. Click "Load PDF" to get started.</p>
+                </div>
+                
+                <!-- Enhanced PDF viewer -->
+                <div id="pdf_visual_content" class="pdf_visual_content" style="display: none;">
+                    <div id="pdf_page_container" class="pdf_page_container">
+                        <canvas id="pdf_canvas"></canvas>
+                        <div id="text_selection_layer" class="text_selection_layer"></div>
+                    </div>
+                </div>
+                
+                <!-- Original text-only view -->
+                <div id="pdf_content" class="pdf_content" style="display: none;">
+                    <div id="pdf_text_display" class="pdf_text_display"></div>
+                </div>
+                
+                <!-- Markdown view -->
+                <div id="pdf_markdown_content" class="pdf_markdown_content" style="display: none;">
+                    <div id="pdf_markdown_display" class="pdf_markdown_display"></div>
+                </div>
+            </div>
+        </main>
+        
+        <div id="question_popup" class="question_popup" style="display: none;">
+            <div class="popup_header">
+                <h3>Ask about selected text</h3>
+                <button id="close_popup_btn" class="close_btn">&times;</button>
+            </div>
+            
+            <div class="popup_content">
+                <div class="selected_context">
+                    <strong>Selected text:</strong>
+                    <p id="selected_text_display"></p>
+                    
+                    <strong>Paragraph context:</strong>
+                    <p id="paragraph_context_display"></p>
+                </div>
+                
+                <div class="question_input_section">
+                    <textarea id="question_input" placeholder="Type your question about the selected text..." rows="3"></textarea>
+                    <button id="submit_question_btn" class="btn_primary">Ask AI</button>
+                </div>
+                
+                <div id="ai_response_section" class="ai_response_section" style="display: none;">
+                    <strong>AI Response:</strong>
+                    <div id="ai_response_display" class="ai_response_display"></div>
+                    <div id="loading_indicator" class="loading_indicator" style="display: none;">
+                        <div class="spinner"></div>
+                        Thinking...
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="popup_overlay" class="popup_overlay" style="display: none;"></div>
+        
+        <div id="history_panel" class="history_panel" style="display: none;">
+            <div class="history_header">
+                <h3>Conversation History</h3>
+                <button id="close_history_btn" class="close_btn">&times;</button>
+            </div>
+            
+            <div class="history_stats">
+                <div class="stats_grid">
+                    <div class="stat_item">
+                        <span class="stat_label">Sessions:</span>
+                        <span id="total_sessions_stat" class="stat_value">0</span>
+                    </div>
+                    <div class="stat_item">
+                        <span class="stat_label">Questions:</span>
+                        <span id="total_conversations_stat" class="stat_value">0</span>
+                    </div>
+                    <div class="stat_item">
+                        <span class="stat_label">PDFs:</span>
+                        <span id="unique_pdfs_stat" class="stat_value">0</span>
+                    </div>
+                    <div class="stat_item">
+                        <span class="stat_label">Current Session:</span>
+                        <span id="current_session_stat" class="stat_value">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="history_controls">
+                <button id="export_conversations_btn" class="btn_secondary">Export</button>
+                <button id="refresh_history_btn" class="btn_secondary">Refresh</button>
+            </div>
+            
+            <div class="history_content">
+                <div id="history_loading" class="history_loading" style="display: none;">
+                    Loading conversations...
+                </div>
+                <div id="conversation_list" class="conversation_list">
+                    <p class="no_conversations">No conversations yet. Start by asking questions about PDF text!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--<script src="../node_modules/pdfjs-dist/build/pdf.js"></script>
+    <script src="pdf_renderer.js"></script>-->
+    <script src="renderer_minimal.js"></script>
+</body>
+</html>
